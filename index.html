@@ -18,7 +18,7 @@ nav b{font:700 23px "Barlow Condensed",sans-serif;margin-right:auto}nav a{color:
 header{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);min-height:min(720px,86vh);background:var(--koyu)}
 header img{object-position:35% 50%}header div{align-self:center;padding:32px max(5vw,16px) 32px clamp(24px,4vw,56px);display:grid;gap:18px;justify-items:start}
 h1{font-size:clamp(48px,7vw,92px)}header p{font-size:19px}
-.btn{display:inline-block;background:var(--isik);color:#2a1217;font-weight:600;font-size:19px;text-decoration:none;padding:15px 28px;border-radius:4px}.btn:hover{background:#fff}
+.btn{border:0;cursor:pointer;font-family:inherit;display:inline-block;background:var(--isik);color:#2a1217;font-weight:600;font-size:19px;text-decoration:none;padding:15px 28px;border-radius:4px}.btn:hover{background:#fff}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}small{font-size:15px;color:var(--soluk)}
 .adim{background:var(--tugla)}ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}ol p{margin-top:8px}
 .foto{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.foto figure{margin:0;grid-column:span 2;position:relative;aspect-ratio:16/10;overflow:hidden}.foto figure:nth-child(-n+2){grid-column:span 3;aspect-ratio:16/9}
@@ -34,9 +34,9 @@ footer{background:var(--koyu);padding:26px max(5vw,16px)}code{overflow-wrap:anyw
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <nav><b>Gece Vurgunu</b><a href="#oynanis">Oynanış</a><a href="#goruntuler">Görüntüler</a><a href="#kurulum">Kurulum</a><a href="#indir">İndir</a></nav>
-<header><img src="img/kahraman.jpg" alt="Gün batımında kuyumcunun önünden koşan polis ve ışıkları yanan polis aracı" width="1165" height="900">
+<header><img src="img/kahraman.jpg" alt="Akşam vakti kuyumcunun önünden koşan polisler ve ışıkları yanan polis aracı" width="1165" height="900">
 <div><h1>Gece Vurgunu</h1><p>50.000 dolar borcun var ve kasabada altı dükkân seni bekliyor. Maskeni tak, çantanı doldur, polis gelmeden kaç.</p>
-<a class="btn" href="indir/GeceVurgunu-0.1-Windows.zip" download>Windows için indir</a><small>Ücretsiz, 38 MB, sürüm 0.1. Tek kişilik.</small></div></header>
+<button class="btn" type="button" data-indir>Windows için indir</button><small>Ücretsiz, 161 MB, sürüm 0.2. Tek kişilik.</small></div></header>
 <section class="band adim" id="oynanis"><h2>Bir soygun nasıl geçer</h2><ol>
 <li><h3>Maskeni tak</h3><p>Kameralar ve tezgâhtar seni görürse alarm için geri sayım başlar.</p></li>
 <li><h3>Çantanı doldur</h3><p>Her eşya yer kaplar. Ağır çanta seni yavaşlatır, neyi alacağını iyi seç.</p></li>
@@ -57,7 +57,30 @@ footer{background:var(--koyu);padding:26px max(5vw,16px)}code{overflow-wrap:anyw
 <details open><summary>Arkadaşlarımla oynayabilir miyim?</summary><p>Hayır, bu sürüm tek kişilik.</p></details>
 <details><summary>Hangi bilgisayarda çalışır?</summary><p>64 bit Windows ve güncel sürücülü bir ekran kartı gerekir. Oyun yeni olduğu için en düşük donanım henüz ölçülmedi. Telefonda ve Mac'te çalışmaz.</p></details>
 <details><summary>İlerlemem kaydediliyor mu?</summary><p>Evet. Kasaya para koyduğunda, alet aldığında ve oyundan menüyle çıktığında kendi bilgisayarına kaydedilir.</p></details>
-<details><summary>İndirdiğim dosya doğru mu?</summary><p>SHA-256 değeri: <code>116b9a8940e18401c2e4aa35034ce1797dcfaeccda53b0a981e70bdcfa4b18db</code></p></details></div></section>
-<section class="band son" id="indir"><div><h2>Kasaba seni bekliyor</h2><a class="btn" href="indir/GeceVurgunu-0.1-Windows.zip" download>Windows için indir</a></div></section>
-<footer><small>Gece Vurgunu 0.1. Tüm kişiler ve yerler hayal ürünüdür. Godot Engine ile yapıldı.</small></footer>
+<details><summary>İndirdiğim dosya doğru mu?</summary><p>SHA-256 değeri: <code>3aa13525872c9ebfb745c2039203b7d492a5fbd3349cce918955d5a35380143a</code></p></details></div></section>
+<section class="band son" id="indir"><div><h2>Kasaba seni bekliyor</h2><button class="btn" type="button" data-indir>Windows için indir</button></div></section>
+<footer><small>Gece Vurgunu 0.2. Tüm kişiler ve yerler hayal ürünüdür. Godot Engine ile yapıldı. Dokular ve modeller: Poly Haven, MakeHuman, Quaternius (CC0). Araba ve buzdolabı modelleri: Eric Chadwick, Darmstadt Graphics Group, Sean Thomas (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, değiştirildi). Tam liste paketteki OKU.txt içinde.</small></footer>
+<noscript><p>İndirme için tarayıcıda JavaScript açık olmalı.</p></noscript>
+<script>
+(function(){
+var N=4,TOPLAM=168789211,ad="GeceVurgunu-0.2-Windows.zip",d=[].slice.call(document.querySelectorAll("[data-indir]")),calisiyor=false,hazir=null;
+function yaz(t){d.forEach(function(b){b.textContent=t})}
+function kaydet(){var a=document.createElement("a");a.href=hazir;a.download=ad;document.body.appendChild(a);a.click();a.remove()}
+async function indir(){
+ if(calisiyor)return;if(hazir){kaydet();return}
+ calisiyor=true;var p=[],n=0;
+ try{
+  for(var i=0;i<N;i++){
+   var c=await fetch("indir/GeceVurgunu-0.2-"+i+".bin");if(!c.ok)throw 0;var o=c.body.getReader();
+   for(;;){var x=await o.read();if(x.done)break;p.push(x.value);n+=x.value.length;yaz("İndiriliyor, %"+Math.floor(n*100/TOPLAM))}
+  }
+  if(n!==TOPLAM)throw 0;
+  hazir=URL.createObjectURL(new Blob(p,{type:"application/zip"}));kaydet();yaz("İndi. Tekrar kaydet");
+ }catch(e){yaz("İndirme kesildi, tekrar dene")}
+ calisiyor=false;
+}
+d.forEach(function(b){b.addEventListener("click",indir)});
+window.addEventListener("beforeunload",function(e){if(calisiyor)e.preventDefault()});
+})();
+</script>
 </body></html>
